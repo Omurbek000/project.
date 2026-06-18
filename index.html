@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Календарь прогресса — Aziat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="theme-toggle" id="themeToggle">🌙</div>
+
+<div class="app-container">
+  <header class="header">
+    <h1>Месячный план — Aziat</h1>
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="done-counter">
+      Выполнено дней: <span id="doneCount">0</span> / <span id="totalCount">30</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="calendar">
+      <div class="calendar-header">Календарь</div>
+      <div class="calendar-grid">
+        <!-- 1–30 -->
+        <script>
+          for (let i = 1; i <= 30; i++) {
+            document.write(`<button class="day-btn" data-day="${i}">${i}</button>`);
+          }
+        </script>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Модальное окно -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalContent">Загрузка...</div>
+
+    <div class="modal-footer">
+      <label class="day-done-label">
+        <input type="checkbox" id="dayDoneCheckbox">
+        День выполнен
+      </label>
+      <textarea id="dayNote" placeholder="Твои заметки по дню..."></textarea>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+:root {
+  --bg-dark: radial-gradient(circle at top, #1f2933, #020617);
+  --bg-light: rgba(255, 255, 255, 0.7);
+  --text-dark: #e5e7eb;
+  --text-light: #111827;
+  --glass-dark: rgba(15, 23, 42, 0.8);
+  --glass-light: rgba(255, 255, 255, 0.8);
+  --border-dark: rgba(148, 163, 184, 0.4);
+  --border-light: rgba(15, 23, 42, 0.15);
+  --gold: #fbbf24;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-dark);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  transition: 0.4s ease;
+}
+
+body.light {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+.app-container {
+  width: 100%;
+  max-width: 900px;
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 24px;
+  padding: 20px 24px 28px;
+  border: 1px solid var(--border-dark);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+}
+
+.header h1 {
+  margin: 0 0 10px;
+  font-size: 1.6rem;
+}
+
+.progress-container {
+  width: 100%;
+  height: 14px;
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #fbbf24, #facc15, #fef08a);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.8);
+  transition: width 0.4s ease;
+}
+
+.calendar {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.day-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 0;
+  background: rgba(15, 23, 42, 0.8);
+  color: #e5e7eb;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.day-btn.done {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  color: #022c22;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  z-index: 50;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+  backdrop-filter: blur(10px);
+}
+
+.modal-backdrop.show {
+  display: flex;
+}
+
+.modal {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 22px;
+  padding: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#dayNote {
+  width: 100%;
+  min-height: 70px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: rgba(15, 23, 42, 0.8);
+  color: inherit;
+  padding: 8px 10px;
+}
